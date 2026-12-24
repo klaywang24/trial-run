@@ -92,6 +92,18 @@ def open_books(P):
     return True
 
 
+def nyse_sessions(a, b):
+    import pandas_market_calendars as mcal
+    return [pd.Timestamp(x.date()) for x in mcal.get_calendar("NYSE").schedule(start_date=a.date(), end_date=b.date()).index]
+
+
+def missing_sessions(P, prev, d, sessions):
+    """Sessions from the last recorded day (included) up to d (excluded) that the price source returned no row for.
+    Yahoo sometimes drops a whole finished session for a night (2026-12-22 was gone on 2026-12-23). Without the
+    previous row the day's P&L has no base, and a dropped unrecorded session would be skipped for good."""
+    return [s.date().isoformat() for s in sessions if prev <= s < d and s not in P.index]
+
+
 def process_day(P, d, prev):
     px = P.loc[d]
     hist = P[P.index < d]
@@ -105,6 +117,9 @@ def process_day(P, d, prev):
     val = {k: u * px[k[0]] for k, u in pos.items()}
     nav = sum(val.values())
     ppx = P.loc[prev]
+    miss = sorted({t for (t, _), u in pos.items() if u > 1e-12 and pd.isna(ppx.get(t))})
+    if miss:
+        print(f"WARNING: {d.date()} not recorded, missing {prev.date()} closes for {miss}"); return False
     lvl_prev = sum(u * ppx[k[0]] for k, u in pos.items())
     pnl_rows = [{"date": d.date(), "ticker": k[0], "sleeve": k[1], "weight_prev": round(u * ppx[k[0]] / lvl_prev, 6),
                  "ret": round(px[k[0]] / ppx[k[0]] - 1, 6), "pnl": round(u * (px[k[0]] - ppx[k[0]]), 6)}
@@ -271,7 +286,13 @@ def main():
     else:
         new_day = False
     prev = last_date()
-    for d in P.index[P.index > prev]:
+    new_days = P.index[P.index > prev]
+    sessions = nyse_sessions(prev, new_days[-1]) if len(new_days) else []
+    for d in new_days:
+        gone = missing_sessions(P, prev, d, sessions)
+        if gone:
+            print(f"WARNING: {d.date()} not recorded, price source dropped {gone}; the next run catches up")
+            break
         if not process_day(P, d, prev):
             break
         prev = d

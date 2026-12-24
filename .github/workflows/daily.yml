@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: install deps
-        run: pip install --quiet pandas pyyaml yfinance
+        run: pip install --quiet pandas pyyaml yfinance pandas_market_calendars
 
       # The rules are frozen: a config.yaml that does not match FROZEN.sha256 stops the day.
       - name: frozen rules check
@@ -39,6 +39,9 @@ jobs:
 
       - name: rule invariants (offline)
         run: python -m tests.test_rules
+
+      - name: dropped-session guard (offline)
+        run: python -m tests.test_gaps
 
       - name: update ledger
         run: python -m src.daily
@@ -72,7 +75,6 @@ jobs:
         env:
           HC: ${{ secrets.HC_PING_URL }}
         run: |
-          pip install --quiet pandas_market_calendars
           python - <<'EOF'
           import datetime as dt, os, urllib.request
           import pandas as pd, pandas_market_calendars as mcal
