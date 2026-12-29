@@ -1,18 +1,18 @@
 asof_close,ticker,mom_12_1,rank,above_10m_ma,chip,held,weight_in_portfolio,zone
-2026-12-28,MU,1.0997,1,False,True,True,0.0502,top 8
-2026-12-28,AMD,0.8882,2,False,True,False,0.0,top 8
-2026-12-28,NET,0.3979,3,True,False,True,0.0598,top 8
-2026-12-28,AAPL,0.3032,4,True,False,True,0.0503,top 8
-2026-12-28,LITE,0.2037,5,False,True,True,0.0182,top 8
-2026-12-28,TSM,0.1547,6,False,True,True,0.0422,top 8
-2026-12-28,GEV,0.0741,7,False,False,True,0.0357,top 8
-2026-12-28,AMZN,0.0519,8,True,False,False,0.0,top 8
-2026-12-28,LRCX,0.0464,9,False,True,False,0.0,buffer 9-12
-2026-12-28,MSFT,0.0122,10,True,False,True,0.0317,buffer 9-12
-2026-12-28,META,-0.084,11,True,False,True,0.0523,buffer 9-12
-2026-12-28,GOOGL,-0.1288,12,False,False,False,0.0,buffer 9-12
-2026-12-28,AVGO,-0.1362,13,False,True,False,0.0,outside 12
-2026-12-28,PLTR,-0.1575,14,True,False,False,0.0,outside 12
-2026-12-28,NVDA,-0.2066,15,False,True,True,0.0573,outside 12
-2026-12-28,APP,-0.4791,16,True,False,False,0.0,outside 12
-2026-12-28,SPCX,,,,False,False,0,too new to rank
+2026-12-29,MU,1.2743,1,False,True,True,0.0481,top 8
+2026-12-29,AMD,0.9747,2,False,True,False,0.0,top 8
+2026-12-29,NET,0.4664,3,True,False,True,0.0605,top 8
+2026-12-29,LITE,0.317,4,False,True,True,0.018,top 8
+2026-12-29,AAPL,0.316,5,True,False,True,0.0504,top 8
+2026-12-29,TSM,0.1759,6,False,True,True,0.0417,top 8
+2026-12-29,GEV,0.111,7,False,False,True,0.0355,top 8
+2026-12-29,AMZN,0.0929,8,True,False,False,0.0,top 8
+2026-12-29,LRCX,0.0853,9,False,True,False,0.0,buffer 9-12
+2026-12-29,MSFT,0.0189,10,True,False,True,0.0317,buffer 9-12
+2026-12-29,META,-0.0493,11,True,False,True,0.052,buffer 9-12
+2026-12-29,PLTR,-0.0876,12,True,False,False,0.0,buffer 9-12
+2026-12-29,AVGO,-0.1081,13,False,True,False,0.0,outside 12
+2026-12-29,GOOGL,-0.1213,14,False,False,False,0.0,outside 12
+2026-12-29,NVDA,-0.2083,15,False,True,True,0.0568,outside 12
+2026-12-29,APP,-0.4411,16,True,False,False,0.0,outside 12
+2026-12-29,SPCX,,,,False,False,0,too new to rank
